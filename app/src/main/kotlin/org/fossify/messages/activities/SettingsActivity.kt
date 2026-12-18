@@ -44,6 +44,9 @@ import org.fossify.messages.helpers.FILE_SIZE_300_KB
 import org.fossify.messages.helpers.FILE_SIZE_600_KB
 import org.fossify.messages.helpers.FILE_SIZE_NONE
 import org.fossify.messages.helpers.NOTIFICATION_ACTION_DELETE
+import org.fossify.messages.helpers.SWIPE_ACTION_ARCHIVE
+import org.fossify.messages.helpers.SWIPE_ACTION_DELETE
+import org.fossify.messages.helpers.SWIPE_ACTION_NONE
 import org.fossify.messages.helpers.NOTIFICATION_ACTION_MARK_AS_READ
 import org.fossify.messages.helpers.NOTIFICATION_ACTION_REPLY
 import org.fossify.messages.helpers.LOCK_SCREEN_NOTHING
@@ -109,6 +112,7 @@ class SettingsActivity : SimpleActivity() {
         setupManageBlockedKeywords()
         setupChangeDateTimeFormat()
         setupFontSize()
+        setupSwipeActions()
         setupShowCharacterCounter()
         setupUseSimpleCharacters()
         setupSendOnEnter()
@@ -228,6 +232,32 @@ class SettingsActivity : SimpleActivity() {
         settingsChangeDateTimeFormatHolder.setOnClickListener {
             ChangeDateTimeFormatDialog(this@SettingsActivity) {
                 refreshConversations()
+            }
+        }
+    }
+
+    private fun swipeActionItems() = arrayListOf(
+        RadioItem(SWIPE_ACTION_ARCHIVE, getString(R.string.archive)),
+        RadioItem(SWIPE_ACTION_DELETE, getString(org.fossify.commons.R.string.delete)),
+        RadioItem(SWIPE_ACTION_NONE, getString(org.fossify.commons.R.string.nothing)),
+    )
+
+    private fun getSwipeActionText(action: Int) =
+        swipeActionItems().first { it.id == action }.title
+
+    private fun setupSwipeActions() = binding.apply {
+        settingsSwipeRightAction.text = getSwipeActionText(config.swipeRightAction)
+        settingsSwipeRightActionHolder.setOnClickListener {
+            RadioGroupDialog(this@SettingsActivity, swipeActionItems(), config.swipeRightAction) {
+                config.swipeRightAction = it as Int
+                settingsSwipeRightAction.text = getSwipeActionText(it)
+            }
+        }
+        settingsSwipeLeftAction.text = getSwipeActionText(config.swipeLeftAction)
+        settingsSwipeLeftActionHolder.setOnClickListener {
+            RadioGroupDialog(this@SettingsActivity, swipeActionItems(), config.swipeLeftAction) {
+                config.swipeLeftAction = it as Int
+                settingsSwipeLeftAction.text = getSwipeActionText(it)
             }
         }
     }

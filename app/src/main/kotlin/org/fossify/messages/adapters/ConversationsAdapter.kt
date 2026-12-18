@@ -34,6 +34,8 @@ class ConversationsAdapter(
 ) : BaseConversationsAdapter(activity, recyclerView, onRefresh, itemClick) {
     override fun getActionMenuId() = R.menu.cab_conversations
 
+    fun isSelectionActive() = selectedKeys.isNotEmpty()
+
     override fun prepareActionMode(menu: Menu) {
         val selectedItems = getSelectedItems()
         val isSingleSelection = isOneItemSelected()

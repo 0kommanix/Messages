@@ -94,6 +94,10 @@
     <string name="manage_blocked_keywords">Manage blocked keywords</string>
     <string name="not_blocking_keywords">You are not blocking any keywords. You may add keywords here to block all messages containing them.</string>
     <string name="add_a_blocked_keyword">Add a blocked keyword</string>
+    <string name="swipe_right_action">Swipe right action</string>
+    <string name="swipe_left_action">Swipe left action</string>
+    <string name="undo_archived">Conversation archived</string>
+    <string name="undo_deleted">Conversation deleted</string>
     <string name="notification_actions">Notification actions</string>
     <string name="lock_screen_visibility">Lock screen notification visibility</string>
     <string name="sender_and_message">Sender and message</string>

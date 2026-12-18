@@ -20,6 +20,8 @@ const val SHOW_CHARACTER_COUNTER = "show_character_counter"
 const val USE_SIMPLE_CHARACTERS = "use_simple_characters"
 const val SEND_ON_ENTER = "send_on_enter"
 const val LOCK_SCREEN_VISIBILITY = "lock_screen_visibility"
+const val SWIPE_RIGHT_ACTION = "swipe_right_action"
+const val SWIPE_LEFT_ACTION = "swipe_left_action"
 const val NOTIFICATION_ACTIONS = "notification_actions"
 const val NOTIFICATION_ACTION_REPLY = "reply"
 const val NOTIFICATION_ACTION_MARK_AS_READ = "mark_as_read"
@@ -79,6 +81,10 @@ const val ATTACHMENT_AUDIO = 10
 const val LOCK_SCREEN_SENDER_MESSAGE = 1
 const val LOCK_SCREEN_SENDER = 2
 const val LOCK_SCREEN_NOTHING = 3
+
+const val SWIPE_ACTION_NONE = 0
+const val SWIPE_ACTION_ARCHIVE = 1
+const val SWIPE_ACTION_DELETE = 2
 
 const val FILE_SIZE_NONE = -1L
 const val FILE_SIZE_100_KB = 102_400L

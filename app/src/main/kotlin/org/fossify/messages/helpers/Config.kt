@@ -20,6 +20,14 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getStringSet(NOTIFICATION_ACTIONS, null)
         set(value) = prefs.edit().putStringSet(NOTIFICATION_ACTIONS, value).apply()
 
+    var swipeRightAction: Int
+        get() = prefs.getInt(SWIPE_RIGHT_ACTION, SWIPE_ACTION_ARCHIVE)
+        set(value) = prefs.edit().putInt(SWIPE_RIGHT_ACTION, value).apply()
+
+    var swipeLeftAction: Int
+        get() = prefs.getInt(SWIPE_LEFT_ACTION, SWIPE_ACTION_DELETE)
+        set(value) = prefs.edit().putInt(SWIPE_LEFT_ACTION, value).apply()
+
     var showCharacterCounter: Boolean
         get() = prefs.getBoolean(SHOW_CHARACTER_COUNTER, false)
         set(showCharacterCounter) = prefs.edit()
