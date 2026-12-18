@@ -16,6 +16,10 @@ class Config(context: Context) : BaseConfig(context) {
 
     fun getUseSIMIdAtNumber(number: String) = prefs.getInt(USE_SIM_ID_PREFIX + number, 0)
 
+    var notificationActions: Set<String>?
+        get() = prefs.getStringSet(NOTIFICATION_ACTIONS, null)
+        set(value) = prefs.edit().putStringSet(NOTIFICATION_ACTIONS, value).apply()
+
     var showCharacterCounter: Boolean
         get() = prefs.getBoolean(SHOW_CHARACTER_COUNTER, false)
         set(showCharacterCounter) = prefs.edit()

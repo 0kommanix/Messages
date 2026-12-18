@@ -153,23 +153,36 @@ class NotificationHelper(private val context: Context) {
             setSound(soundUri, AudioManager.STREAM_NOTIFICATION)
         }
 
-        if (replyAction != null && context.config.lockScreenVisibilitySetting == LOCK_SCREEN_SENDER_MESSAGE) {
+        val enabledActions = context.config.notificationActions ?: buildSet {
+            add(NOTIFICATION_ACTION_REPLY)
+            add(NOTIFICATION_ACTION_MARK_AS_READ)
+            if (isNoReplySms) add(NOTIFICATION_ACTION_DELETE)
+        }
+
+        if (replyAction != null
+            && NOTIFICATION_ACTION_REPLY in enabledActions
+            && context.config.lockScreenVisibilitySetting == LOCK_SCREEN_SENDER_MESSAGE
+        ) {
             builder.addAction(replyAction)
         }
 
-        builder.addAction(
-            org.fossify.commons.R.drawable.ic_check_vector,
-            context.getString(R.string.mark_as_read),
-            markAsReadPendingIntent
-        )
-            .setChannelId(notificationChannelId)
-        if (isNoReplySms) {
+        if (NOTIFICATION_ACTION_MARK_AS_READ in enabledActions) {
+            builder.addAction(
+                org.fossify.commons.R.drawable.ic_check_vector,
+                context.getString(R.string.mark_as_read),
+                markAsReadPendingIntent
+            )
+        }
+
+        if (NOTIFICATION_ACTION_DELETE in enabledActions) {
             builder.addAction(
                 org.fossify.commons.R.drawable.ic_delete_vector,
                 context.getString(org.fossify.commons.R.string.delete),
                 deleteSmsPendingIntent
-            ).setChannelId(notificationChannelId)
+            )
         }
+
+        builder.setChannelId(notificationChannelId)
 
         var shortcut = context.shortcutHelper.getShortcut(threadId)
         if (shortcut == null) {

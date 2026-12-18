@@ -3,6 +3,7 @@ package org.fossify.messages.activities
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.fossify.commons.activities.ManageBlockedNumbersActivity
 import org.fossify.commons.dialogs.ChangeDateTimeFormatDialog
 import org.fossify.commons.dialogs.ConfirmationDialog
@@ -42,6 +43,9 @@ import org.fossify.messages.helpers.FILE_SIZE_2_MB
 import org.fossify.messages.helpers.FILE_SIZE_300_KB
 import org.fossify.messages.helpers.FILE_SIZE_600_KB
 import org.fossify.messages.helpers.FILE_SIZE_NONE
+import org.fossify.messages.helpers.NOTIFICATION_ACTION_DELETE
+import org.fossify.messages.helpers.NOTIFICATION_ACTION_MARK_AS_READ
+import org.fossify.messages.helpers.NOTIFICATION_ACTION_REPLY
 import org.fossify.messages.helpers.LOCK_SCREEN_NOTHING
 import org.fossify.messages.helpers.LOCK_SCREEN_SENDER
 import org.fossify.messages.helpers.LOCK_SCREEN_SENDER_MESSAGE
@@ -113,6 +117,7 @@ class SettingsActivity : SimpleActivity() {
         setupGroupMessageAsMMS()
         setupKeepConversationsArchived()
         setupLockScreenVisibility()
+        setupNotificationActions()
         setupMMSFileSizeLimit()
         setupUseRecycleBin()
         setupEmptyRecycleBin()
@@ -316,6 +321,45 @@ class SettingsActivity : SimpleActivity() {
                 config.lockScreenVisibilitySetting = it as Int
                 settingsLockScreenVisibility.text = getLockScreenVisibilityText()
             }
+        }
+    }
+
+    private fun notificationActionOptions() = listOf(
+        NOTIFICATION_ACTION_REPLY to getString(R.string.reply),
+        NOTIFICATION_ACTION_MARK_AS_READ to getString(R.string.mark_as_read),
+        NOTIFICATION_ACTION_DELETE to getString(org.fossify.commons.R.string.delete),
+    )
+
+    private fun enabledNotificationActions() = config.notificationActions
+        ?: setOf(NOTIFICATION_ACTION_REPLY, NOTIFICATION_ACTION_MARK_AS_READ)
+
+    private fun getNotificationActionsText(): String {
+        val enabled = enabledNotificationActions()
+        return notificationActionOptions()
+            .filter { it.first in enabled }
+            .joinToString { it.second }
+            .ifEmpty { getString(org.fossify.commons.R.string.nothing) }
+    }
+
+    private fun setupNotificationActions() = binding.apply {
+        settingsNotificationActions.text = getNotificationActionsText()
+        settingsNotificationActionsHolder.setOnClickListener {
+            val options = notificationActionOptions()
+            val enabled = enabledNotificationActions()
+            val checked = BooleanArray(options.size) { options[it].first in enabled }
+            MaterialAlertDialogBuilder(this@SettingsActivity)
+                .setTitle(R.string.notification_actions)
+                .setMultiChoiceItems(options.map { it.second }.toTypedArray(), checked) { _, which, isChecked ->
+                    checked[which] = isChecked
+                }
+                .setPositiveButton(org.fossify.commons.R.string.ok) { _, _ ->
+                    config.notificationActions = options.filterIndexed { i, _ -> checked[i] }
+                        .map { it.first }
+                        .toSet()
+                    settingsNotificationActions.text = getNotificationActionsText()
+                }
+                .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+                .show()
         }
     }
 
